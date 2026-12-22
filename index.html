@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Tracker</title>
+  <meta name="description" content="Track your income and expenses, see your balance and manage your transaction history." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Rs</span>
+        <span class="brand-name">Expense<br /><b>Tracker</b></span>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#overview">Monthly overview</a>
+        <a href="#history">Transactions</a>
+      </nav>
+      <p class="sidebar-note">Plan smart,<br />spend better.</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="dashboard">
+        <div>
+          <span class="brand-mini" aria-hidden="true">Rs</span>
+          <h1>Welcome back</h1>
+          <p>Track your income and expenses effortlessly.</p>
+        </div>
+        <div class="theme-switch" role="group" aria-label="Colour theme">
+          <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Summary">
+        <article class="stat stat-balance">
+          <span class="stat-icon" aria-hidden="true">Rs</span>
+          <div><p>Total balance</p><strong id="total-balance">Rs. 0</strong></div>
+        </article>
+        <article class="stat stat-income">
+          <span class="stat-icon" aria-hidden="true">&darr;</span>
+          <div><p>Total income</p><strong id="total-income">Rs. 0</strong></div>
+        </article>
+        <article class="stat stat-expense">
+          <span class="stat-icon" aria-hidden="true">&uarr;</span>
+          <div><p>Total expenses</p><strong id="total-expense">Rs. 0</strong></div>
+        </article>
+        <article class="stat stat-count">
+          <span class="stat-icon" aria-hidden="true">#</span>
+          <div><p>Total transactions</p><strong id="total-count">0</strong></div>
+        </article>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel" id="form-panel" aria-labelledby="form-heading">
+          <h2 id="form-heading">Add new transaction</h2>
+          <form id="transaction-form" novalidate>
+            <div class="field span-2">
+              <label for="title">Title</label>
+              <input id="title" type="text" placeholder="e.g. Grocery shopping" maxlength="80" autocomplete="off" />
+              <small class="error" id="title-error"></small>
+            </div>
+
+            <div class="field">
+              <label for="amount">Amount (Rs.)</label>
+              <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" />
+              <small class="error" id="amount-error"></small>
+            </div>
+
+            <div class="field">
+              <span class="label" id="type-label">Type</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="type-label">
+                <label class="seg seg-income"><input type="radio" name="type" value="income" /><span>Income</span></label>
+                <label class="seg seg-expense"><input type="radio" name="type" value="expense" checked /><span>Expense</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category"></select>
+              <small class="error" id="category-error"></small>
+            </div>
+
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" type="date" />
+              <small class="error" id="date-error"></small>
+            </div>
+
+            <div class="form-actions span-2">
+              <button type="submit" class="btn-primary" id="submit-btn">Add transaction</button>
+              <button type="button" class="btn-ghost" id="cancel-btn" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" id="overview" aria-labelledby="overview-heading">
+          <div class="panel-head">
+            <h2 id="overview-heading">Monthly overview</h2>
+            <select id="month-select" aria-label="Choose month"></select>
+          </div>
+          <div class="overview-body">
+            <div class="donut" id="donut" role="img" aria-label="Income compared with expenses">
+              <div class="donut-hole"><strong id="donut-balance">Rs. 0</strong><span>Balance</span></div>
+            </div>
+            <div class="overview-side">
+              <ul class="legend">
+                <li><i class="dot income"></i>Income <b id="legend-income">Rs. 0</b></li>
+                <li><i class="dot expense"></i>Expenses <b id="legend-expense">Rs. 0</b></li>
+              </ul>
+              <p class="note" id="overview-note"></p>
+            </div>
+          </div>
+          <h3>Where the money goes</h3>
+          <ul class="category-list" id="category-list"></ul>
+        </section>
+      </div>
+
+      <section class="panel" id="history" aria-labelledby="history-heading">
+        <div class="panel-head wrap">
+          <h2 id="history-heading">Transaction history</h2>
+          <div class="toolbar">
+            <input id="search" type="search" placeholder="Search by title" aria-label="Search transactions by title" />
+            <select id="filter-type" aria-label="Filter by type">
+              <option value="all">All types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="filter-category" aria-label="Filter by category"></select>
+            <select id="sort" aria-label="Sort by date">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+            <button type="button" class="btn-ghost" id="export-btn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="history-table">
+            <thead>
+              <tr><th>#</th><th>Title</th><th>Amount</th><th>Category</th><th>Date</th><th>Type</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+
+        <div class="empty" id="empty-state" hidden>
+          <h3 id="empty-title"></h3>
+          <p id="empty-text"></p>
+          <button type="button" class="btn-ghost" id="sample-btn" hidden>Load sample data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h3 id="confirm-title">Delete transaction?</h3>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-ghost" id="confirm-no">Keep it</button>
+      <button type="button" class="btn-danger" id="confirm-yes">Delete</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
